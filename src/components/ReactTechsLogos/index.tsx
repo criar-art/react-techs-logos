@@ -1,16 +1,40 @@
 import "./style.scss";
-import { cloneElement } from "react";
-import type { CSSProperties, ReactElement, ReactNode } from "react";
-import type { ReactTechsLogosProps, Tech } from "./types";
+import { Suspense, lazy } from "react";
+import type { CSSProperties, LazyExoticComponent, ReactNode } from "react";
+import type { LogoComponent, ReactTechsLogosProps, Tech } from "./types";
 import { filterTechs, getTech } from "./filter";
 
-const icon = (tech: Tech, mono?: boolean) =>
-  cloneElement(tech.icon as ReactElement<Record<string, unknown>>, {
-    key: tech.name,
-    role: "img",
-    "aria-label": `${tech.name} logo`,
-    className: mono ? "tech-icon mono" : "tech-icon",
-  });
+// One lazy component per logo, created once: after the first download the
+// logo renders synchronously everywhere it is used.
+const lazyLogos = new Map<string, LazyExoticComponent<LogoComponent>>();
+const lazyLogo = (tech: Tech) => {
+  let Logo = lazyLogos.get(tech.name);
+  if (!Logo) {
+    Logo = lazy(tech.load);
+    lazyLogos.set(tech.name, Logo);
+  }
+  return Logo;
+};
+
+function TechIcon({ tech, mono }: { tech: Tech; mono?: boolean }) {
+  const Logo = lazyLogo(tech);
+  return (
+    <Suspense
+      fallback={<span className="tech-icon-placeholder" aria-hidden="true" />}
+    >
+      {/* eslint-disable-next-line react-hooks/static-components -- cached in lazyLogos, same component on every render */}
+      <Logo
+        role="img"
+        aria-label={`${tech.name} logo`}
+        className={mono ? "tech-icon mono" : "tech-icon"}
+      />
+    </Suspense>
+  );
+}
+
+const icon = (tech: Tech, mono?: boolean) => (
+  <TechIcon key={tech.name} tech={tech} mono={mono} />
+);
 
 const withLink = (tech: Tech, link: boolean | undefined, children: ReactNode) =>
   link ? (

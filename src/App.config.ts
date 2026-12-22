@@ -59,21 +59,15 @@ export const configApp = {
 <ReactTechsLogos category="brazil" raw />`,
     },
     {
-      name: 'Individual logos',
-      language: 'tsx',
-      content: `// Only the imported logos end up in your bundle
-import { ClaudeLogo, ReactLogo } from 'react-techs-logos/icons'
-
-<ClaudeLogo />
-<ReactLogo style={{ fontSize: 48 }} />`,
-    },
-    {
       name: 'Helpers',
       language: 'tsx',
       content: `import { filterTechs, getTech, techCategories } from 'react-techs-logos'
 
 filterTechs({ category: 'brazil', search: 'pay' }) // PicPay
-getTech('claude')?.url // https://claude.ai`,
+getTech('claude')?.url // https://claude.ai
+
+// Each logo is a separate file, downloaded only when shown:
+// <ReactTechsLogos name="claude" /> loads just the Claude logo`,
     },
   ],
 }

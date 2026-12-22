@@ -94,28 +94,21 @@ Every logo has one category. Use `category` with one id or a list of ids:
 | `company` | Companies | 48 |
 | `brazil` | Brazil | 11 |
 
-## Individual logos
+## Bundle size
 
-Each logo is also exported on its own, so your bundle only includes the logos you import (usually 1–5 kB each, instead of the whole set):
+Only the logos you show are downloaded. Each logo is a separate file (usually 1–5 kB), fetched the first time it appears and reused after that:
 
-**Which one to use?** Both show the same logo, but they serve different cases:
+```tsx
+<!-- downloads only the Claude logo -->
+<ReactTechsLogos name="claude" />
 
-| | `<ReactTechsLogos name="claude" />` | `<ClaudeLogo />` |
-| --- | --- | --- |
-| What goes into your bundle | the whole set (~1 MB) | only the logos you import |
-| Circle, label, `link`, `mono`, `size` | yes | no, just the SVG (size it with `style` / `className`) |
-| Name chosen at runtime (`name={tech}`) | yes | no |
-
-Use the component for lists, galleries and dynamic names; use individual logos when you only need a few fixed icons.
-
-```jsx
-import { ClaudeLogo, ReactLogo } from 'react-techs-logos/icons';
-
-<ClaudeLogo />
-<ReactLogo style={{ fontSize: 48 }} aria-label="React" />
+<!-- downloads only the 11 Brazilian logos -->
+<ReactTechsLogos category="brazil" />
 ```
 
-Standalone logos are `1em` tall (set `font-size`, or `width`/`height`) and, when the theme variables below are not set, their monochrome parts follow the text color (`currentColor`). The name is the tech name in PascalCase plus `Logo`: `ClaudeLogo`, `NextJsLogo`, `CSharpLogo`, `CPlusPlusLogo`.
+Your main bundle gets only the component and the list of names, URLs and categories, never the SVGs. While a logo downloads, an empty box of the same size keeps the layout from moving.
+
+With streaming or prerendering (Next.js App Router, React Router, `renderToPipeableStream`, `prerender`) the server HTML already contains the SVGs. With `renderToString` the circle and caption are rendered on the server and the logo appears in the browser.
 
 ## Helpers and types
 

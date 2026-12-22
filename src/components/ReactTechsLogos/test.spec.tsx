@@ -1,4 +1,4 @@
-import { describe, expect, it, beforeEach } from 'vitest'
+import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import ReactTechsLogos from './index';
 import techs from './techs';
@@ -69,10 +69,20 @@ describe('Features', () => {
     expect(a).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
-  it('adds an accessible name to every logo', () => {
+  it('reserves the space, then shows the downloaded logo', async () => {
+    // Fresh module: no logo downloaded yet by the other tests
+    vi.resetModules();
+    const { default: FreshTechsLogos } = await import('./index');
+    const { container } = render(<FreshTechsLogos name="ollama" />);
+    expect(container.querySelector('.tech-icon-placeholder')).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: 'Ollama logo' })).toBeInTheDocument();
+    expect(container.querySelector('.tech-icon-placeholder')).not.toBeInTheDocument();
+  });
+
+  it('adds an accessible name to every logo', async () => {
     render(<ReactTechsLogos list={['claude', 'vue']} />);
-    expect(screen.getByRole('img', { name: 'Claude logo' })).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Vue logo' })).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: 'Claude logo' })).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: 'Vue logo' })).toBeInTheDocument();
   });
 
   it('applies size and mono', () => {
@@ -82,8 +92,8 @@ describe('Features', () => {
     expect(figure).toHaveClass('mono');
   });
 
-  it('renders mono raw icons', () => {
-    const { container } = render(<ReactTechsLogos name="vue" raw mono />);
-    expect(container.querySelector('svg')).toHaveClass('tech-icon', 'mono');
+  it('renders mono raw icons', async () => {
+    render(<ReactTechsLogos name="vue" raw mono />);
+    expect(await screen.findByRole('img', { name: 'Vue logo' })).toHaveClass('tech-icon', 'mono');
   });
 });

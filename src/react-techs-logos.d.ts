@@ -1,4 +1,4 @@
-import type { FC, ReactElement } from 'react';
+import type { FC, SVGProps } from 'react';
 import type { TechCategory, TechName } from './meta';
 
 export type { TechCategory, TechName };
@@ -7,9 +7,12 @@ export { techCategories } from './meta';
 /** Any string is accepted (names are case insensitive); known names are suggested. */
 export type TechNameInput = TechName | (string & {});
 
+export type LogoComponent = FC<SVGProps<SVGSVGElement>>;
+
 export interface Tech {
   name: TechName;
-  icon: ReactElement;
+  /** Downloads the logo (each logo is a separate file, fetched only when shown) */
+  load: () => Promise<{ default: LogoComponent }>;
   url: string;
   category: TechCategory;
 }
