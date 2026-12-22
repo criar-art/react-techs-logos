@@ -73,6 +73,7 @@ import IconDocker from '../../assets/techs/docker.svg?react'
 import IconDiscord from '../../assets/techs/discord.svg?react'
 import IconDigitalOcean from '../../assets/techs/digitalocean.svg?react'
 import IconExpo from '../../assets/techs/expo.svg?react'
+import IconBitbucket from '../../assets/techs/bitbucket.svg?react'
 import IconNextJS from '../../assets/techs/nextjs.svg?react'
 import IconNuxt from '../../assets/techs/nuxt.svg?react'
 import IconQwik from '../../assets/techs/qwik.svg?react'
@@ -148,6 +149,75 @@ import IconD3 from '../../assets/techs/d3.svg?react';
 import IconElo from '../../assets/techs/elo.svg?react';
 
 import { Tech } from './types'
+import IconClaude from '../../assets/techs/claude.svg?react'
+import IconAnthropic from '../../assets/techs/anthropic.svg?react'
+import IconOpenAI from '../../assets/techs/openai.svg?react'
+import IconMeta from '../../assets/techs/meta.svg?react'
+import IconMistral from '../../assets/techs/mistral.svg?react'
+import IconDeepSeek from '../../assets/techs/deepseek.svg?react'
+import IconPerplexity from '../../assets/techs/perplexity.svg?react'
+import IconHuggingFace from '../../assets/techs/huggingface.svg?react'
+import IconOllama from '../../assets/techs/ollama.svg?react'
+import IconCursor from '../../assets/techs/cursor.svg?react'
+import IconGitHubCopilot from '../../assets/techs/githubcopilot.svg?react'
+import IconBun from '../../assets/techs/bun.svg?react'
+import IconDeno from '../../assets/techs/deno.svg?react'
+import IconPNPM from '../../assets/techs/pnpm.svg?react'
+import IconYarn from '../../assets/techs/yarn.svg?react'
+import IconBiome from '../../assets/techs/biome.svg?react'
+import IconESLint from '../../assets/techs/eslint.svg?react'
+import IconPrettier from '../../assets/techs/prettier.svg?react'
+import IconPlaywright from '../../assets/techs/playwright.svg?react'
+import IconStorybook from '../../assets/techs/storybook.svg?react'
+import IconPrisma from '../../assets/techs/prisma.svg?react'
+import IconGraphQL from '../../assets/techs/graphql.svg?react'
+import IconRedux from '../../assets/techs/redux.svg?react'
+import IconPinia from '../../assets/techs/pinia.svg?react'
+import IconElectron from '../../assets/techs/electron.svg?react'
+import IconTauri from '../../assets/techs/tauri.svg?react'
+import IconSolid from '../../assets/techs/solid.svg?react'
+import IconNx from '../../assets/techs/nx.svg?react'
+import IconHTMX from '../../assets/techs/htmx.svg?react'
+import IconThreeJS from '../../assets/techs/threejs.svg?react'
+import IconLaravel from '../../assets/techs/laravel.svg?react'
+import IconDjango from '../../assets/techs/django.svg?react'
+import IconFastAPI from '../../assets/techs/fastapi.svg?react'
+import IconNestJS from '../../assets/techs/nestjs.svg?react'
+import IconExpress from '../../assets/techs/express.svg?react'
+import IconZig from '../../assets/techs/zig.svg?react'
+import IconElixir from '../../assets/techs/elixir.svg?react'
+import IconFlutter from '../../assets/techs/flutter.svg?react'
+import IconDart from '../../assets/techs/dart.svg?react'
+import IconIonic from '../../assets/techs/ionic.svg?react'
+import IconCapacitor from '../../assets/techs/capacitor.svg?react'
+import IconCloudflare from '../../assets/techs/cloudflare.svg?react'
+import IconNetlify from '../../assets/techs/netlify.svg?react'
+import IconGoogleCloud from '../../assets/techs/googlecloud.svg?react'
+import IconTerraform from '../../assets/techs/terraform.svg?react'
+import IconJenkins from '../../assets/techs/jenkins.svg?react'
+import IconGitHubActions from '../../assets/techs/githubactions.svg?react'
+import IconSentry from '../../assets/techs/sentry.svg?react'
+import IconPostman from '../../assets/techs/postman.svg?react'
+import IconStripe from '../../assets/techs/stripe.svg?react'
+import IconNeovim from '../../assets/techs/neovim.svg?react'
+import IconBootstrap from '../../assets/techs/bootstrap.svg?react'
+import IconFigma from '../../assets/techs/figma.svg?react'
+import IconNotion from '../../assets/techs/notion.svg?react'
+import IconSlack from '../../assets/techs/slack.svg?react'
+import IconJira from '../../assets/techs/jira.svg?react'
+import IconTrello from '../../assets/techs/trello.svg?react'
+import IconTeams from '../../assets/techs/teams.svg?react'
+import IconWindows from '../../assets/techs/windows.svg?react'
+import IconBluesky from '../../assets/techs/bluesky.svg?react'
+import IconThreads from '../../assets/techs/threads.svg?react'
+import IconReddit from '../../assets/techs/reddit.svg?react'
+import IconTwitch from '../../assets/techs/twitch.svg?react'
+import IconMastodon from '../../assets/techs/mastodon.svg?react'
+import IconUnity from '../../assets/techs/unity.svg?react'
+import IconUnreal from '../../assets/techs/unreal.svg?react'
+import IconGodot from '../../assets/techs/godot.svg?react'
+import IconBlender from '../../assets/techs/blender.svg?react'
+import IconArduino from '../../assets/techs/arduino.svg?react'
 
 const techs: Tech[] = [
   { name: 'Android',        icon: <IconAndroid />,        url: 'https://www.android.com' },
@@ -225,6 +295,7 @@ const techs: Tech[] = [
   { name: 'Discord',        icon: <IconDiscord />,        url: 'https://discord.com' },
   { name: 'DigitalOcean',   icon: <IconDigitalOcean />,   url: 'https://digitalocean.com' },
   { name: 'Expo',           icon: <IconExpo />,           url: 'https://expo.dev' },
+  { name: 'Bitbucket',      icon: <IconBitbucket />,      url: 'https://bitbucket.org' },
   { name: 'Next.js',        icon: <IconNextJS />,         url: 'https://nextjs.org' },
   { name: 'Nuxt',           icon: <IconNuxt />,           url: 'https://nuxt.com' },
   { name: 'Qwik',           icon: <IconQwik />,           url: 'https://qwik.dev' },
@@ -298,6 +369,75 @@ const techs: Tech[] = [
   { name: 'CircleCI',       icon: <IconCircleCi />,       url: 'https://circleci.com' },
   { name: 'D3',             icon: <IconD3 />,             url: 'https://d3js.org' },
   { name: 'Elo',            icon: <IconElo />,            url: 'https://www.elo.com.br' },
+  { name: 'Claude',       icon: <IconClaude />,       url: 'https://claude.ai' },
+  { name: 'Anthropic',    icon: <IconAnthropic />,    url: 'https://www.anthropic.com' },
+  { name: 'OpenAI',       icon: <IconOpenAI />,       url: 'https://openai.com' },
+  { name: 'Meta',         icon: <IconMeta />,         url: 'https://www.meta.com' },
+  { name: 'Mistral',      icon: <IconMistral />,      url: 'https://mistral.ai' },
+  { name: 'DeepSeek',     icon: <IconDeepSeek />,     url: 'https://www.deepseek.com' },
+  { name: 'Perplexity',   icon: <IconPerplexity />,   url: 'https://www.perplexity.ai' },
+  { name: 'HuggingFace',  icon: <IconHuggingFace />,  url: 'https://huggingface.co' },
+  { name: 'Ollama',       icon: <IconOllama />,       url: 'https://ollama.com' },
+  { name: 'Cursor',       icon: <IconCursor />,       url: 'https://cursor.com' },
+  { name: 'GitHubCopilot', icon: <IconGitHubCopilot />, url: 'https://github.com/features/copilot' },
+  { name: 'Bun',          icon: <IconBun />,          url: 'https://bun.sh' },
+  { name: 'Deno',         icon: <IconDeno />,         url: 'https://deno.com' },
+  { name: 'PNPM',         icon: <IconPNPM />,         url: 'https://pnpm.io' },
+  { name: 'Yarn',         icon: <IconYarn />,         url: 'https://yarnpkg.com' },
+  { name: 'Biome',        icon: <IconBiome />,        url: 'https://biomejs.dev' },
+  { name: 'ESLint',       icon: <IconESLint />,       url: 'https://eslint.org' },
+  { name: 'Prettier',     icon: <IconPrettier />,     url: 'https://prettier.io' },
+  { name: 'Playwright',   icon: <IconPlaywright />,   url: 'https://playwright.dev' },
+  { name: 'Storybook',    icon: <IconStorybook />,    url: 'https://storybook.js.org' },
+  { name: 'Prisma',       icon: <IconPrisma />,       url: 'https://www.prisma.io' },
+  { name: 'GraphQL',      icon: <IconGraphQL />,      url: 'https://graphql.org' },
+  { name: 'Redux',        icon: <IconRedux />,        url: 'https://redux.js.org' },
+  { name: 'Pinia',        icon: <IconPinia />,        url: 'https://pinia.vuejs.org' },
+  { name: 'Electron',     icon: <IconElectron />,     url: 'https://www.electronjs.org' },
+  { name: 'Tauri',        icon: <IconTauri />,        url: 'https://tauri.app' },
+  { name: 'Solid',        icon: <IconSolid />,        url: 'https://www.solidjs.com' },
+  { name: 'Nx',           icon: <IconNx />,           url: 'https://nx.dev' },
+  { name: 'HTMX',         icon: <IconHTMX />,         url: 'https://htmx.org' },
+  { name: 'ThreeJS',      icon: <IconThreeJS />,      url: 'https://threejs.org' },
+  { name: 'Laravel',      icon: <IconLaravel />,      url: 'https://laravel.com' },
+  { name: 'Django',       icon: <IconDjango />,       url: 'https://www.djangoproject.com' },
+  { name: 'FastAPI',      icon: <IconFastAPI />,      url: 'https://fastapi.tiangolo.com' },
+  { name: 'NestJS',       icon: <IconNestJS />,       url: 'https://nestjs.com' },
+  { name: 'Express',      icon: <IconExpress />,      url: 'https://expressjs.com' },
+  { name: 'Zig',          icon: <IconZig />,          url: 'https://ziglang.org' },
+  { name: 'Elixir',       icon: <IconElixir />,       url: 'https://elixir-lang.org' },
+  { name: 'Flutter',      icon: <IconFlutter />,      url: 'https://flutter.dev' },
+  { name: 'Dart',         icon: <IconDart />,         url: 'https://dart.dev' },
+  { name: 'Ionic',        icon: <IconIonic />,        url: 'https://ionicframework.com' },
+  { name: 'Capacitor',    icon: <IconCapacitor />,    url: 'https://capacitorjs.com' },
+  { name: 'Cloudflare',   icon: <IconCloudflare />,   url: 'https://www.cloudflare.com' },
+  { name: 'Netlify',      icon: <IconNetlify />,      url: 'https://www.netlify.com' },
+  { name: 'GoogleCloud',  icon: <IconGoogleCloud />,  url: 'https://cloud.google.com' },
+  { name: 'Terraform',    icon: <IconTerraform />,    url: 'https://www.terraform.io' },
+  { name: 'Jenkins',      icon: <IconJenkins />,      url: 'https://www.jenkins.io' },
+  { name: 'GitHubActions', icon: <IconGitHubActions />, url: 'https://github.com/features/actions' },
+  { name: 'Sentry',       icon: <IconSentry />,       url: 'https://sentry.io' },
+  { name: 'Postman',      icon: <IconPostman />,      url: 'https://www.postman.com' },
+  { name: 'Stripe',       icon: <IconStripe />,       url: 'https://stripe.com' },
+  { name: 'Neovim',       icon: <IconNeovim />,       url: 'https://neovim.io' },
+  { name: 'Bootstrap',    icon: <IconBootstrap />,    url: 'https://getbootstrap.com' },
+  { name: 'Figma',        icon: <IconFigma />,        url: 'https://www.figma.com' },
+  { name: 'Notion',       icon: <IconNotion />,       url: 'https://www.notion.com' },
+  { name: 'Slack',        icon: <IconSlack />,        url: 'https://slack.com' },
+  { name: 'Jira',         icon: <IconJira />,         url: 'https://www.atlassian.com/software/jira' },
+  { name: 'Trello',       icon: <IconTrello />,       url: 'https://trello.com' },
+  { name: 'Teams',        icon: <IconTeams />,        url: 'https://www.microsoft.com/microsoft-teams' },
+  { name: 'Windows',      icon: <IconWindows />,      url: 'https://www.microsoft.com/windows' },
+  { name: 'Bluesky',      icon: <IconBluesky />,      url: 'https://bsky.app' },
+  { name: 'Threads',      icon: <IconThreads />,      url: 'https://www.threads.com' },
+  { name: 'Reddit',       icon: <IconReddit />,       url: 'https://www.reddit.com' },
+  { name: 'Twitch',       icon: <IconTwitch />,       url: 'https://www.twitch.tv' },
+  { name: 'Mastodon',     icon: <IconMastodon />,     url: 'https://joinmastodon.org' },
+  { name: 'Unity',        icon: <IconUnity />,        url: 'https://unity.com' },
+  { name: 'Unreal',       icon: <IconUnreal />,       url: 'https://www.unrealengine.com' },
+  { name: 'Godot',        icon: <IconGodot />,        url: 'https://godotengine.org' },
+  { name: 'Blender',      icon: <IconBlender />,      url: 'https://www.blender.org' },
+  { name: 'Arduino',      icon: <IconArduino />,      url: 'https://www.arduino.cc' },
 ];
 
 export default techs
