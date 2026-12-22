@@ -9,9 +9,32 @@ const __dirname = path.dirname(__filename);
 
 // Resolve the output directory path
 const outputDir = path.resolve(__dirname, '../dist');
+const BUNDLE_NAME = 'react-techs-logos';
 
 // Read the current package.json
 const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf-8'));
+
+// React versions supported by the published bundle (react/jsx-runtime is external)
+const REACT_PEER_RANGE = '^18.0.0 || ^19.0.0';
+const PEERS = ['react', 'react-dom'];
+
+// Read the bare imports of the built ESM bundle and declare them as dependencies,
+// using the version ranges from the root package.json.
+function runtimeDependencies() {
+  const bundle = fs.readFileSync(path.join(outputDir, `${BUNDLE_NAME}.js`), 'utf-8');
+  const specifiers = [...bundle.matchAll(/(?<![@\w$.])(?:from|import)\s*["']([^"'./:][^"':]*)["']/g)].map((m) => m[1]);
+  const names = new Set(
+    specifiers.map((s) => (s.startsWith('@') ? s.split('/').slice(0, 2).join('/') : s.split('/')[0]))
+  );
+  const deps = {};
+  for (const name of [...names].sort()) {
+    if (PEERS.includes(name)) continue;
+    const range = pkg.dependencies?.[name];
+    if (!range) throw new Error(`Bundle imports "${name}" but it is not in package.json dependencies`);
+    deps[name] = range;
+  }
+  return deps;
+}
 
 // Modify the package.json for the dist folder
 const distPackageJson = {
@@ -26,8 +49,10 @@ const distPackageJson = {
   type: "module",
   keywords: pkg.keywords,
   peerDependencies: {
-    react: '^17.0.0 || ^18.0.0',
+    react: REACT_PEER_RANGE,
   },
+  // Packages the bundle imports at runtime (externalized in vite-module.config.ts)
+  dependencies: runtimeDependencies(),
   files: [
     'react-techs-logos.umd.cjs',
     'react-techs-logos.js',
@@ -38,9 +63,11 @@ const distPackageJson = {
   types: './react-techs-logos.d.ts',
   exports: {
     ".": {
+      "types": "./react-techs-logos.d.ts",
       "import": "./react-techs-logos.js",
-      "require": "./react-techs-logos.umd.js"
-    }
+      "require": "./react-techs-logos.umd.cjs"
+    },
+    "./package.json": "./package.json"
   }
 };
 

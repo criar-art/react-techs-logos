@@ -1,7 +1,7 @@
 {
   "name": "react-techs-logos",
   "private": true,
-  "version": "0.1.24",
+  "version": "0.3.0",
   "type": "module",
   "author": "lucasferreiralimax (https://github.com/lucasferreiralimax)",
   "repository": "https://github.com/criar-art/react-techs-logos",
@@ -21,40 +21,55 @@
     "dev": "vite",
     "test": "vitest",
     "build": "tsc && vite build",
-    "build:module": "tsc && vite build --config vite-module.config.js && npm run minify && npm run postbuild",
+    "build:module": "tsc && vite build --config vite-module.config.js && npm run minify && npm run dist:package",
     "minify": "esbuild dist/**/*.js --minify --outdir=dist --allow-overwrite ",
-    "postbuild": "node scripts/post-build.js",
     "prod": "npm version patch && npm run build:module && npm publish",
-    "lint": "eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "eslint src --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
-    "publish": "cd dist && npm pub && cd .."
+    "publish": "cd dist && npm pub && cd ..",
+    "dist:package": "node scripts/post-build.js"
   },
   "dependencies": {
     "nucleus-react-js": "^0.0.10",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@testing-library/dom": "^10.4.0",
-    "@testing-library/jest-dom": "^6.6.3",
-    "@testing-library/react": "^16.2.0",
-    "@types/node": "^22.12.0",
-    "@types/react": "^18.3.18",
-    "@types/react-dom": "^18.3.5",
-    "@types/testing-library__jest-dom": "^5.14.9",
-    "@typescript-eslint/eslint-plugin": "^8.22.0",
-    "@typescript-eslint/parser": "^8.22.0",
-    "@vitejs/plugin-react": "^4.3.4",
-    "eslint": "^9.19.0",
-    "eslint-plugin-react-hooks": "^5.1.0",
-    "eslint-plugin-react-refresh": "^0.4.18",
-    "jsdom": "^25.0.1",
+    "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
     "jsonminify": "^0.4.2",
-    "sass": "^1.83.4",
-    "typescript": "^5.7.3",
-    "vite": "^5.4.14",
-    "vite-plugin-style-inject": "^0.0.1",
-    "vite-plugin-svgr": "^4.3.0",
-    "vitest": "^2.1.8"
+    "sass": "^1.109.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.5",
+    "vite-plugin-css-injected-by-js": "^5.0.3",
+    "vite-plugin-svgr": "^5.2.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "nucleus-react-js": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "react-techs-logos": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "darkmode-react-component": {
+      "react": "$react",
+      "react-dom": "$react-dom"
+    }
   }
 }
