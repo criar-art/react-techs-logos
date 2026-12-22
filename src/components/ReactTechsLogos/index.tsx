@@ -85,7 +85,7 @@ function ReactTechsLogos(props: ReactTechsLogosProps) {
       key={tech.name}
     >
       {icon(tech, eager)}
-      <figcaption className={props.hiddenLabel ? "tooltip" : ""}>
+      <figcaption className={props.hiddenLabel ? "tooltip" : ""} title={label || tech.name}>
         {label || tech.name}
       </figcaption>
     </figure>
