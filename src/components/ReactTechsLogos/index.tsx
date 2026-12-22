@@ -1,8 +1,8 @@
 import "./style.scss";
-import { Tech } from "./types";
+import type { ReactTechsLogosProps, Tech } from "./types";
 import techs from "./techs";
 
-const getTech: any = (name: string) => {
+const getTech = (name: string): Tech | undefined => {
   return techs.find((item) => item.name.toLowerCase() == name.toLowerCase());
 };
 
@@ -22,7 +22,7 @@ const hiddenTechs = (items: string[]) => {
   );
 };
 
-function ReactTechsLogos(props: any) {
+function ReactTechsLogos(props: ReactTechsLogosProps) {
   const listTechs = props.list
     ? getTechs(props.list)
     : props.hiddenLogos

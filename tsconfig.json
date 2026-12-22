@@ -7,7 +7,7 @@
     "types": [
       "vite/client",
       "vitest/globals",
-      "@testing-library/jest-dom",
+      "@testing-library/jest-dom/vitest",
       "vite-plugin-svgr/client"
     ],
 
@@ -27,7 +27,7 @@
   },
   "include": [
     "src",
-    "@testing-library/jest-dom",
+    "@testing-library/jest-dom/vitest",
     "vite.config.ts",
     "vitest.config.ts"
   ]
