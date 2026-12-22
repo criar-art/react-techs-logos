@@ -75,7 +75,7 @@ describe('Features', () => {
     const { default: FreshTechsLogos } = await import('./index');
     const { container } = render(<FreshTechsLogos name="ollama" />);
     expect(container.querySelector('.tech-icon-placeholder')).toBeInTheDocument();
-    expect(await screen.findByRole('img', { name: 'Ollama logo' }, { timeout: 5000 })).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: 'Ollama logo' })).toBeInTheDocument();
     expect(container.querySelector('.tech-icon-placeholder')).not.toBeInTheDocument();
   });
 

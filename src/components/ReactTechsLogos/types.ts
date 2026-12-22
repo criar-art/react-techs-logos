@@ -36,6 +36,8 @@ export interface ReactTechsLogosProps extends TechFilter {
   raw?: boolean;
   /** Hide the caption (shown as tooltip) */
   hiddenLabel?: boolean;
+  /** Defer logos in collections until they approach the viewport (default true). */
+  lazy?: boolean;
   /** Link each logo to the tech's website (opens in a new tab) */
   link?: boolean;
   /** Show the logos in grayscale, in color on hover */
