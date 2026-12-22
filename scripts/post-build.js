@@ -53,10 +53,16 @@ const distPackageJson = {
   },
   // Packages the bundle imports at runtime (externalized in vite-module.config.ts)
   dependencies: runtimeDependencies(),
+  // The library entry injects its CSS; the individual logos have no side effects.
+  sideEffects: ['./react-techs-logos.js', './react-techs-logos.umd.cjs'],
   files: [
     'react-techs-logos.umd.cjs',
     'react-techs-logos.js',
-    'react-techs-logos.d.ts'
+    'react-techs-logos.d.ts',
+    'meta.d.ts',
+    'icons.js',
+    'icons.cjs',
+    'icons.d.ts'
   ],
   main: "./react-techs-logos.umd.cjs",
   module: "./react-techs-logos.js",
@@ -66,6 +72,11 @@ const distPackageJson = {
       "types": "./react-techs-logos.d.ts",
       "import": "./react-techs-logos.js",
       "require": "./react-techs-logos.umd.cjs"
+    },
+    "./icons": {
+      "types": "./icons.d.ts",
+      "import": "./icons.js",
+      "require": "./icons.cjs"
     },
     "./package.json": "./package.json"
   }
@@ -86,9 +97,20 @@ console.log('Minified dist package.json generated successfully.');
 fs.copyFileSync(path.resolve(__dirname, '../README.md'), path.join(outputDir, 'README.md'));
 console.log('README.md copied to dist.');
 
-// Optionally copy declaration file
+// Declaration files: the main one is hand-written, meta.d.ts and icons.d.ts are
+// generated from the sources so they always match the list of logos.
+const componentDir = path.resolve(__dirname, '../src/components/ReactTechsLogos');
 fs.copyFileSync(path.resolve(__dirname, '../src/react-techs-logos.d.ts'), path.join(outputDir, 'react-techs-logos.d.ts'));
-console.log('react-techs-logos.d.ts copied to dist.');
+const meta = fs.readFileSync(path.join(componentDir, 'meta.ts'), 'utf-8')
+  .replace(/export const techCategories: ([^=]+) = \[[\s\S]*?\];/, 'export declare const techCategories: $1;');
+fs.writeFileSync(path.join(outputDir, 'meta.d.ts'), meta);
+const logos = [...fs.readFileSync(path.join(componentDir, 'icons.ts'), 'utf-8').matchAll(/as (\w+) \}/g)].map((m) => m[1]);
+fs.writeFileSync(
+  path.join(outputDir, 'icons.d.ts'),
+  "import type { FC, SVGProps } from 'react';\n\nexport type LogoComponent = FC<SVGProps<SVGSVGElement>>;\n\n" +
+    logos.map((name) => `export declare const ${name}: LogoComponent;`).join('\n') + '\n'
+);
+console.log(`Declarations written (${logos.length} logos).`);
 
 // Remove unnecessary files from dist
 const filesToRemove = ['favicon.ico', 'robots.txt'];

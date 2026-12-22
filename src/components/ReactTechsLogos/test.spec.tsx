@@ -1,6 +1,9 @@
 import { describe, expect, it, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import ReactTechsLogos from './index';
+import techs from './techs';
+import { filterTechs } from './filter';
+import { techCategories } from './meta';
 
 describe('Should render <ReactTechsLogos/>', () => {
   beforeEach(() => {
@@ -29,3 +32,58 @@ describe('Should render hiddenLogos', () => {
   });
 });
 
+
+describe('Features', () => {
+  it('filters by category and search', () => {
+    const { container } = render(<ReactTechsLogos category="brazil" search="pay" />);
+    const names = [...container.querySelectorAll('figcaption')].map((el) => el.textContent);
+    expect(names).toEqual(['PicPay']);
+  });
+
+  it('accepts several categories', () => {
+    const ai = filterTechs({ category: 'ai' }).length;
+    const os = filterTechs({ category: 'os' }).length;
+    expect(filterTechs({ category: ['ai', 'os'] })).toHaveLength(ai + os);
+  });
+
+  it('matches names case insensitively', () => {
+    expect(filterTechs({ list: ['CLAUDE', 'vue'] }).map((t) => t.name)).toEqual(['Vue', 'Claude']);
+    expect(filterTechs({ hiddenLogos: ['Vue'] })).toHaveLength(techs.length - 1);
+  });
+
+  it('every tech has a category from techCategories', () => {
+    const ids = techCategories.map((c) => c.id) as string[];
+    expect(techs.every((t) => ids.includes(t.category))).toBe(true);
+  });
+
+  it('uses a custom label for a single logo', () => {
+    render(<ReactTechsLogos name="react" label="React 19" />);
+    expect(screen.getByText('React 19')).toBeInTheDocument();
+  });
+
+  it('links to the website', () => {
+    render(<ReactTechsLogos name="claude" link />);
+    const a = screen.getByRole('link');
+    expect(a).toHaveAttribute('href', 'https://claude.ai');
+    expect(a).toHaveAttribute('target', '_blank');
+    expect(a).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
+  it('adds an accessible name to every logo', () => {
+    render(<ReactTechsLogos list={['claude', 'vue']} />);
+    expect(screen.getByRole('img', { name: 'Claude logo' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'Vue logo' })).toBeInTheDocument();
+  });
+
+  it('applies size and mono', () => {
+    const { container } = render(<ReactTechsLogos list={['vue']} size="80px" mono />);
+    const figure = container.querySelector('figure')!;
+    expect(figure.style.getPropertyValue('--vtl-size')).toBe('80px');
+    expect(figure).toHaveClass('mono');
+  });
+
+  it('renders mono raw icons', () => {
+    const { container } = render(<ReactTechsLogos name="vue" raw mono />);
+    expect(container.querySelector('svg')).toHaveClass('tech-icon', 'mono');
+  });
+});

@@ -28,38 +28,108 @@ import ReactTechsLogos from 'react-techs-logos';
 // list all logos
 <ReactTechsLogos />
 
-// single icon
+// single icon, with a custom label
 <ReactTechsLogos name="javascript" />
+<ReactTechsLogos name="javascript" label="JavaScript ES2026" />
 
 // list limited logos
-<ReactTechsLogos list={['vue','javascript', 'react', 'angular']} />
+<ReactTechsLogos list={['vue', 'javascript', 'react', 'angular']} />
 
 // list all logos with hiddenLogos
-<ReactTechsLogos hiddenLogos={['vue','javascript', 'react', 'angular', 'android']} />
+<ReactTechsLogos hiddenLogos={['vue', 'javascript', 'react', 'angular', 'android']} />
+
+// by category, and search by name
+<ReactTechsLogos category="ai" />
+<ReactTechsLogos category={['frontend', 'backend']} search="js" />
+
+// link to the official website, grayscale until hover, smaller circles
+<ReactTechsLogos list={['react', 'vite', 'vitest']} link mono size="80px" />
 
 // Hidden label
 <ReactTechsLogos name="javascript" hiddenLabel />
-<ReactTechsLogos hiddenLabel />
 
-// Raw
+// Raw (only the SVGs)
 <ReactTechsLogos name="javascript" raw />
-<ReactTechsLogos raw/>
-
-// Size and custom class (single logo)
-<ReactTechsLogos name="react" size="64px" className="my-logo" />
+<ReactTechsLogos category="brazil" raw />
 ```
 
 ## Props
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `name` | `string` | – | Render a single logo by tech name |
-| `list` | `string[]` | – | Render only these techs |
-| `hiddenLogos` | `string[]` | – | Render all techs except these |
+| `name` | `TechName` | – | Render a single logo by tech name (case insensitive) |
+| `label` | `string` | tech name | Custom caption for a single logo |
+| `list` | `TechName[]` | – | Render only these techs |
+| `hiddenLogos` | `TechName[]` | – | Render all techs except these |
+| `category` | `TechCategory \| TechCategory[]` | – | Render only these categories |
+| `search` | `string` | – | Render only the techs whose name contains this text |
+| `link` | `boolean` | `false` | Link each logo to the tech's website (new tab) |
+| `mono` | `boolean` | `false` | Grayscale logos, in color on hover |
+| `size` | `string` | `"120px"` | Size of each logo circle |
 | `raw` | `boolean` | `false` | Render only the SVG icon(s), without wrapper/caption |
 | `hiddenLabel` | `boolean` | `false` | Hide the caption (shown as tooltip) |
-| `size` | `string` | `"100px"` | Width of a single logo |
 | `className` | `string` | – | Extra CSS class |
+
+## Categories
+
+Every logo has one category. Use `category` with one id or a list of ids:
+
+| Category | Label | Logos |
+| --- | --- | --- |
+| `ai` | AI & Data | 25 |
+| `language` | Languages | 32 |
+| `frontend` | Frontend | 28 |
+| `backend` | Backend | 28 |
+| `database` | Databases | 11 |
+| `devops` | DevOps | 18 |
+| `cloud` | Cloud | 9 |
+| `tool` | Tools | 37 |
+| `mobile` | Mobile & Desktop | 9 |
+| `os` | Operating systems | 18 |
+| `browser` | Browsers | 8 |
+| `social` | Social & Media | 26 |
+| `productivity` | Productivity | 12 |
+| `games` | Games & 3D | 5 |
+| `finance` | Finance | 13 |
+| `company` | Companies | 48 |
+| `brazil` | Brazil | 11 |
+
+## Individual logos
+
+Each logo is also exported on its own, so your bundle only includes the logos you import (usually 1–5 kB each, instead of the whole set):
+
+```jsx
+import { ClaudeLogo, ReactLogo } from 'react-techs-logos/icons';
+
+<ClaudeLogo />
+<ReactLogo style={{ fontSize: 48 }} aria-label="React" />
+```
+
+Standalone logos are `1em` tall (set `font-size`, or `width`/`height`) and, when the theme variables below are not set, their monochrome parts follow the text color (`currentColor`). The name is the tech name in PascalCase plus `Logo`: `ClaudeLogo`, `NextJsLogo`, `CSharpLogo`, `CPlusPlusLogo`.
+
+## Helpers and types
+
+```ts
+import { techs, techCategories, filterTechs, getTech } from 'react-techs-logos';
+import type { Tech, TechName, TechCategory } from 'react-techs-logos';
+
+filterTechs({ category: 'brazil', search: 'pay' }); // [{ name: 'PicPay', ... }]
+getTech('claude')?.url; // 'https://claude.ai'
+techCategories; // [{ id: 'ai', label: 'AI & Data' }, ...]
+```
+
+`TechName` lists every logo name, so editors suggest them for `name`, `list` and `hiddenLogos` (any string is still accepted, case insensitive).
+
+## Theming
+
+| CSS variable | Default (light / dark) | Used for |
+| --- | --- | --- |
+| `--vtl-background-svg` | `#000` / `#fff` | Monochrome parts of the logos |
+| `--vtl-background-svg-invert` | `#fff` / `#000` | Details drawn over them |
+| `--vtl-background` | translucent | Circle border and hover |
+| `--vtl-size` | `120px` | Circle size (set by the `size` prop) |
+
+Dark mode follows `prefers-color-scheme` or a `darkmode` class on `body`.
 
 ## Available logos (338)
 

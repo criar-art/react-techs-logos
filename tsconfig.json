@@ -30,5 +30,6 @@
     "@testing-library/jest-dom/vitest",
     "vite.config.ts",
     "vitest.config.ts"
-  ]
+  ],
+  "exclude": ["src/react-techs-logos.d.ts"]
 }

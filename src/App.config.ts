@@ -10,46 +10,70 @@ export const configApp = {
     {
       name: 'Install',
       language: 'bash',
-      content: 'npm install react-techs-logos',
+      content: `npm install react-techs-logos`,
     },
     {
       name: 'Usage',
       language: 'tsx',
-      content: `
-import ReactTechsLogs from 'react-techs-logos'
+      content: `import ReactTechsLogos from 'react-techs-logos'
 
-<ReactTechsLogos name="facebook" />`,
+// all logos
+<ReactTechsLogos />`,
     },
     {
-      name: 'hiddenLabel',
+      name: 'Single logo',
       language: 'tsx',
-      content: `<ReactTechsLogos name="facebook" hiddenLabel />`,
+      content: `<ReactTechsLogos name="react" />
+<ReactTechsLogos name="react" label="React 19" />`,
     },
     {
-      name: 'List',
+      name: 'list',
       language: 'tsx',
-      content: `<ReactTechsLogos
-  list={['vue', 'react', 'angular', 'ember']}
-/>`,
+      content: `<ReactTechsLogos list={['vue', 'react', 'angular', 'svelte']} />`,
     },
     {
       name: 'hiddenLogos',
       language: 'tsx',
-      content: `<ReactTechsLogos
-  hiddenLogos={[
-    'android',
-    'apple',
-    'vue',
-    'react',
-    'angular',
-    'ember'
-  ]}
-/>`,
+      content: `<ReactTechsLogos hiddenLogos={['android', 'apple', 'windows']} />`,
+    },
+    {
+      name: 'category and search',
+      language: 'tsx',
+      content: `<ReactTechsLogos category="ai" />
+<ReactTechsLogos category={['frontend', 'backend']} search="js" />`,
+    },
+    {
+      name: 'link, mono and size',
+      language: 'tsx',
+      content: `<ReactTechsLogos list={['react', 'vite', 'vitest']} link mono size="80px" />`,
+    },
+    {
+      name: 'hiddenLabel',
+      language: 'tsx',
+      content: `<ReactTechsLogos name="react" hiddenLabel />`,
     },
     {
       name: 'raw',
       language: 'tsx',
-      content: `<ReactTechsLogos raw />`,
+      content: `<ReactTechsLogos name="react" raw />
+<ReactTechsLogos category="brazil" raw />`,
+    },
+    {
+      name: 'Individual logos',
+      language: 'tsx',
+      content: `// Only the imported logos end up in your bundle
+import { ClaudeLogo, ReactLogo } from 'react-techs-logos/icons'
+
+<ClaudeLogo />
+<ReactLogo style={{ fontSize: 48 }} />`,
+    },
+    {
+      name: 'Helpers',
+      language: 'tsx',
+      content: `import { filterTechs, getTech, techCategories } from 'react-techs-logos'
+
+filterTechs({ category: 'brazil', search: 'pay' }) // PicPay
+getTech('claude')?.url // https://claude.ai`,
     },
   ],
 }
