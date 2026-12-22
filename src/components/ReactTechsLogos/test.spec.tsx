@@ -2,7 +2,7 @@ import { describe, expect, it, beforeEach, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import ReactTechsLogos from './index';
 import techs from './techs';
-import { filterTechs } from './filter';
+import { filterTechs, getTech } from './filter';
 import { techCategories } from './meta';
 
 describe('Should render <ReactTechsLogos/>', () => {
@@ -44,6 +44,17 @@ describe('Features', () => {
     const ai = filterTechs({ category: 'ai' }).length;
     const os = filterTechs({ category: 'os' }).length;
     expect(filterTechs({ category: ['ai', 'os'] })).toHaveLength(ai + os);
+  });
+
+  it('keeps the old names of merged logos working', () => {
+    expect(getTech('HTML5')?.name).toBe('HTML');
+    expect(getTech('turbo')?.name).toBe('Turborepo');
+    expect(filterTechs({ list: ['Linux Tux'] }).map((t) => t.name)).toEqual(['Linux']);
+  });
+
+  it('has no repeated logos', () => {
+    const names = techs.map((t) => t.name.toLowerCase());
+    expect(new Set(names).size).toBe(names.length);
   });
 
   it('matches names case insensitively', () => {
