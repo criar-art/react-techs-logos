@@ -31,19 +31,18 @@ export default defineConfig({
     },
     rollupOptions: {
       external: isExternal,
-      output: {
-        exports: 'named',
-        // Provide global variables to use in the UMD build
-        // for externalized deps
-        globals: {
-          react: 'React',
-          'react-dom': 'ReactDOM',
-          'react/jsx-runtime': 'ReactJSXRuntime',
-          'highlight.js': 'hljs',
-          'darkmode-react-component': 'DarkmodeReact',
-          'react-techs-logos': 'ReactTechsLogos',
+      // ES and CommonJS builds; every logo becomes its own file in logos/,
+      // downloaded only when that logo is rendered.
+      output: (['es', 'cjs'] as const).map((format) => {
+        const ext = format === 'es' ? 'js' : 'cjs'
+        return {
+          format,
+          exports: 'named' as const,
+          entryFileNames: `react-techs-logos.${ext}`,
+          chunkFileNames: (chunk: { name: string }) =>
+            `logos/${chunk.name.replace(/\.svg$/, '')}.${ext}`,
         }
-      }
-    }
-  }
+      }),
+    },
+  },
 })

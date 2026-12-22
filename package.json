@@ -1,7 +1,7 @@
 {
   "name": "react-techs-logos",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "author": "lucasferreiralimax (https://github.com/lucasferreiralimax)",
   "repository": "https://github.com/criar-art/react-techs-logos",
@@ -21,8 +21,8 @@
     "dev": "vite",
     "test": "vitest",
     "build": "tsc && vite build",
-    "build:module": "tsc && vite build --config vite-module.config.js && npm run minify && npm run dist:package",
-    "minify": "esbuild dist/**/*.js --minify --outdir=dist --allow-overwrite ",
+    "build:module": "tsc && vite build --config vite-module.config.ts && npm run minify && npm run dist:package",
+    "minify": "esbuild dist/*.js dist/logos/*.js --minify --outdir=dist --outbase=dist --allow-overwrite && esbuild dist/*.cjs dist/logos/*.cjs --minify --outdir=dist --outbase=dist --allow-overwrite --out-extension:.js=.cjs",
     "prod": "npm version patch && npm run build:module && npm publish",
     "lint": "eslint src --report-unused-disable-directives --max-warnings 0",
     "preview": "vite preview",
@@ -30,7 +30,7 @@
     "dist:package": "node scripts/post-build.js"
   },
   "dependencies": {
-    "nucleus-react-js": "^0.1.0",
+    "nucleus-react-js": "^2.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

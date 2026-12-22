@@ -53,19 +53,23 @@ const distPackageJson = {
   },
   // Packages the bundle imports at runtime (externalized in vite-module.config.ts)
   dependencies: runtimeDependencies(),
+  // The library entry injects its CSS; the logo files have no side effects.
+  sideEffects: ['./react-techs-logos.js', './react-techs-logos.cjs'],
   files: [
-    'react-techs-logos.umd.cjs',
     'react-techs-logos.js',
-    'react-techs-logos.d.ts'
+    'react-techs-logos.cjs',
+    'react-techs-logos.d.ts',
+    'meta.d.ts',
+    'logos'
   ],
-  main: "./react-techs-logos.umd.cjs",
+  main: "./react-techs-logos.cjs",
   module: "./react-techs-logos.js",
   types: './react-techs-logos.d.ts',
   exports: {
     ".": {
       "types": "./react-techs-logos.d.ts",
       "import": "./react-techs-logos.js",
-      "require": "./react-techs-logos.umd.cjs"
+      "require": "./react-techs-logos.cjs"
     },
     "./package.json": "./package.json"
   }
@@ -86,9 +90,15 @@ console.log('Minified dist package.json generated successfully.');
 fs.copyFileSync(path.resolve(__dirname, '../README.md'), path.join(outputDir, 'README.md'));
 console.log('README.md copied to dist.');
 
-// Optionally copy declaration file
+// Declaration files: the main one is hand-written, meta.d.ts is generated from
+// the sources so it always matches the list of logos.
+const componentDir = path.resolve(__dirname, '../src/components/ReactTechsLogos');
 fs.copyFileSync(path.resolve(__dirname, '../src/react-techs-logos.d.ts'), path.join(outputDir, 'react-techs-logos.d.ts'));
-console.log('react-techs-logos.d.ts copied to dist.');
+const meta = fs.readFileSync(path.join(componentDir, 'meta.ts'), 'utf-8')
+  .replace(/export const techCategories: ([^=]+) = \[[\s\S]*?\];/, 'export declare const techCategories: $1;');
+fs.writeFileSync(path.join(outputDir, 'meta.d.ts'), meta);
+const logoFiles = fs.readdirSync(path.join(outputDir, 'logos')).filter((f) => f.endsWith('.js'));
+console.log(`Declarations written; ${logoFiles.length} logo files.`);
 
 // Remove unnecessary files from dist
 const filesToRemove = ['favicon.ico', 'robots.txt'];
