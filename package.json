@@ -30,7 +30,7 @@
     "dist:package": "node scripts/post-build.js"
   },
   "dependencies": {
-    "nucleus-react-js": "^0.0.10",
+    "nucleus-react-js": "^0.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -57,19 +57,5 @@
     "vite-plugin-css-injected-by-js": "^5.0.3",
     "vite-plugin-svgr": "^5.2.0",
     "vitest": "^5.1.2"
-  },
-  "overrides": {
-    "nucleus-react-js": {
-      "react": "$react",
-      "react-dom": "$react-dom"
-    },
-    "react-techs-logos": {
-      "react": "$react",
-      "react-dom": "$react-dom"
-    },
-    "darkmode-react-component": {
-      "react": "$react",
-      "react-dom": "$react-dom"
-    }
   }
 }
