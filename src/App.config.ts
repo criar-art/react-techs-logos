@@ -2,6 +2,7 @@ import pkg from "../package.json";
 
 export const configApp = {
   name: "react-techs-logos",
+  packageManagers: ['pnpm', 'yarn', 'bun'] as const,
   npm: "https://www.npmjs.com/package/react-techs-logos",
   github: "https://github.com/criar-art/react-techs-logos",
   appVersion: pkg.version,
